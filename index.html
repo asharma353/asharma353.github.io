@@ -1,501 +1,694 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="solid" data-motion>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ayush Sharma — Geospatial ML & AI Engineer</title>
-<meta name="description" content="Ayush Sharma — Principal Data Scientist & AI/ML Engineer in New York. Planet-scale geospatial ML, LLM & agentic systems, full-lifecycle ownership." />
-<meta property="og:title" content="Ayush Sharma — Geospatial ML & AI Engineer" />
-<meta property="og:description" content="Nine years turning terabytes of location data into systems that think. Distributed spatial joins, attribution forecasting, LLM & agentic systems." />
-<meta property="og:type" content="website" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayush Sharma: applied AI engineer for geospatial LLM agents</title>
+<meta name="description" content="Ayush Sharma builds LLM agents over a 22M-place map of the U.S., with evaluation gates and the Spark platform under them. Ten years at Mogean in New York.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayush Sharma: applied AI engineer for geospatial LLM agents">
+<meta property="og:description" content="LLM agents with evaluation gates, and the AWS data platforms under them.">
+<meta property="og:image" content="https://asharma353.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="canonical" href="https://asharma353.github.io/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Hanken+Grotesk:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-  :root{
-    --ink:#0b0c0f; --ink-2:#101218; --panel:#13161d; --line:rgba(233,229,219,.10);
-    --paper:#ece8df; --muted:#9b9a92; --faint:#6d6c66;
-    --amber:#f3b431; --amber-soft:rgba(243,180,49,.14);
-    --serif:"Fraunces",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
-    --maxw:1180px;
+:root {
+  --p-bg: #0b0c0f; --p-surface: #13161d; --p-ink: #ece8df; --p-muted: #9b9a92;
+  --p-accent: #f3b431; --p-accent-ink: #0b0c0f; --p-action: #f3b431; --p-action-ink: #0b0c0f;
+  --p-inv-bg: #ece8df; --p-inv-surface: #dad6ce; --p-inv-ink: #0b0c0f; --p-inv-muted: #555555;
+  --p-inv-accent: #0b0c0f; --p-inv-accent-ink: #ece8df; --p-inv-action: #0b0c0f; --p-inv-action-ink: #ece8df;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.025em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<style>
+  /* hero: the small result card over the window's lower-left corner */
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+  .note-card { background: #fff; color: #16181a; border-radius: 12px; padding: 14px 16px; font: 400 13px/1.4 var(--font-text);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .07), 0 24px 60px -28px rgb(0 0 0 / .45); }
+  .note-card__row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .note-card__row h5 { margin: 0; font: 500 14px/1.3 var(--font-text); color: #16181a; }
+  .note-card__chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e7f4ec; color: #17673f; }
+  .note-card__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+  .note-card__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 12px; }
+  .note-card__line b { font-weight: 500; color: #16181a; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  /* ---- the atlas: map graticule, coordinates, one geohash character per section ---- */
+  .hero, footer.closing { position: relative; }
+  .hero::before, footer.closing::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image: linear-gradient(rgb(236 232 223 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(236 232 223 / .07) 1px, transparent 1px);
+    background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 80% 80% at 30% 0%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 80% 80% at 30% 0%, #000 25%, transparent 78%); }
+  footer.closing::before { -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 100%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 90% 80% at 50% 100%, #000 20%, transparent 75%); }
+  .coords { font: 400 13px/1.4 var(--font-mono); letter-spacing: .04em; color: var(--muted); margin: 0 0 var(--s-4); }
+  .coords b { font-weight: 400; color: var(--accent); }
+  h1 em { font-style: italic; color: var(--accent); }
+  @media (max-width: 639px) { .hero__proof { display: none; } .coords { font-size: 12px; margin-bottom: var(--s-3); } }
+  main > section > .wrap, footer.closing > .wrap { position: relative; }
+  .atlas { position: absolute; left: 0; top: -38px; margin: 0; display: flex; align-items: center; gap: 12px; white-space: nowrap;
+    font: 400 12.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .atlas::after { content: "· " attr(data-gh); color: var(--accent); }
+  @media (max-width: 639px) { .atlas { display: none; } }
+  .hero__art > .hero-shot { width: auto; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 60px -28px rgb(0 0 0 / .45); }
+  .hero-shot > img { display: block; height: 470px; width: auto; max-width: none; }
+  @media (max-width: 1023px) { .hero-shot > img { height: 360px; } }
+  @media (max-width: 639px) { .hero-shot > img { height: 200px; } }
+  /* the demo clips: one frame, each clip fills it and plays on a click */
+  .clip-frame { aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+  .clip-frame--wide { aspect-ratio: auto; margin-top: var(--s-7); min-height: 300px; background: #fff; }
+  .clip-frame--reel { aspect-ratio: auto; margin-top: var(--s-7); min-height: 300px; background: var(--surface); }
+  .clip-frame--reel video { background: var(--surface); }
+  @media (max-width: 1023px) { .clip-frame--reel { aspect-ratio: 16 / 9; min-height: 0; flex: none; } }
+  .clip-frame.clip-frame--wide video { object-fit: cover; object-position: left top; background: #fff; }
+  @media (max-width: 1023px) { .clip-frame--wide { aspect-ratio: 1280 / 606; min-height: 0; flex: none; } }
+  .clip-frame > .clip { position: absolute; inset: 0; }
+  .clip-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .work-rows { margin-top: var(--s-4); }
+  .work-rows .rows__value { color: var(--ink); text-align: right; font: 400 13px/1.5 var(--font-mono); }
+  @media (min-width: 1024px) { .work-grid > .work-left { display: flex; flex-direction: column; gap: var(--s-4); height: 100%; min-height: 0; } .work-left > .resume-frame { flex: 1 1 0; height: auto; min-height: 160px; margin-top: 0; } }
+  .work-left > * + * { margin-top: var(--s-4); }
+  @media (max-width: 1023px) { .work-grid.fill { flex: none; } }
+  @media (min-width: 1024px) { .work-left > * + * { margin-top: 0; } }
+  #background .career { margin-top: var(--s-7); min-height: 180px; }
+  @media (max-width: 1023px) { #background .career { height: 400px; flex: none; } }
+  .hero__art .loop-pause:focus-visible { outline: 2px solid #0f0f0f; outline-offset: 2px; }
+  /* the mocks' grey text at 4.5:1 on their dark panels */
+  .ui { --u-muted: #a3a3a3; }
+  /* the selected tab in the primary button's fill, not a third button look */
+  .tab[aria-selected="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+  /* the background section's tool icons */
+  .tools { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .resume-frame { display: block; height: 300px; margin-top: var(--s-3); overflow: hidden; background: #fff; }
+  .resume-frame > img { display: block; width: 100%; height: auto; }
+  @media (max-width: 639px) { .resume-frame { height: 440px; } }
+
+  /* app-frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--ink); color:var(--paper); font-family:var(--sans);
-    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
   }
-  /* map graticule background */
-  body::before{
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image:
-      linear-gradient(var(--line) 1px,transparent 1px),
-      linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,#000 30%,transparent 80%);
-    opacity:.6;
+
+  /* card groups: one panel height each */
+  #ops .panel, #projects .panel { --p-h: 336px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #ops .panel { --p-h: 236px; } #projects .panel { --p-h: 150px; } }
+  /* under 1280 the four small project cards are text cards: the wide card keeps the picture */
+  @media (min-width: 640px) and (max-width: 1279px) { #projects .card.span-4 > .panel { display: none; } }
+  .card-ic { margin-bottom: var(--s-3); }
+  @media (max-width: 639px) { #projects .card.span-4 > p, #projects .card-ic { display: none; } #projects .card.span-8 > .panel { --p-h: 120px; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #projects .wrap > .grid > .card.span-4 { grid-column: span 4; } #projects .group .card.span-8 { grid-column: span 8; } #projects .group .card.span-4 { grid-column: span 4; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #ops .panel { --p-h: 264px; } #projects .panel { --p-h: 150px; } #work .resume-frame { display: none; } }
+  @media (max-width: 639px) { #ops .panel { --p-h: 112px; } #projects .panel { --p-h: 84px; } #ops .stage, #projects .stage { --fade-h: 40px; } }
+  /* a ground keeps the section on its screens (backgrounds.css would set its own minimum) */
+    @media (min-width: 640px) and (max-width: 1023px) {
+    #platform .frame--band { height: 240px; }
+    #platform .facts > div { grid-column: span 6; }
   }
-  body::after{ /* grain */
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.035;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* the platform's diagram band */
+  #platform .frame--band { height: 300px; margin-top: var(--s-7); }
+  #platform .facts { margin-top: var(--s-7); }
+  /* the close: as tall as its content, so nothing can overlap in a short window */
+  footer.closing { height: auto; min-height: 0; }
+  /* a wide but short window: sections grow with their content, as they do on a tablet */
+  @media (min-width: 1280px) and (max-height: 840px) {
+    main > section:not(.hero) { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+    main > section:not(.hero) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+    main > .hero { height: auto; min-height: 100svh; }
+    .clip-frame--wide, .clip-frame--reel { aspect-ratio: 16 / 8; flex: none; }
+    #background .career { height: 300px; flex: none; }
+    .work-grid.fill { flex: none; }
+    .app.ui.fill { height: 460px; flex: none; }
   }
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1}
-  a{color:inherit; text-decoration:none}
-  ::selection{background:var(--amber); color:var(--ink)}
-
-  /* ── nav ── */
-  nav{position:fixed; top:0; left:0; right:0; z-index:50; backdrop-filter:blur(10px);
-    background:linear-gradient(var(--ink),rgba(11,12,15,.4)); border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px}
-  .brand{font-family:var(--mono); font-size:13px; letter-spacing:.12em; color:var(--paper)}
-  .brand b{color:var(--amber)}
-  .navlinks{display:flex; gap:26px; font-family:var(--mono); font-size:12.5px; letter-spacing:.06em; color:var(--muted)}
-  .navlinks a{transition:color .2s} .navlinks a:hover{color:var(--amber)}
-  .navlinks .ext::after{content:" ↗"; color:var(--faint)}
-  @media(max-width:680px){ .navlinks{display:none} }
-
-  /* ── hero ── */
-  header{min-height:100vh; display:flex; align-items:center; padding:120px 0 80px; position:relative}
-  .eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:.22em; color:var(--amber); margin-bottom:30px;
-    display:flex; align-items:center; gap:14px}
-  .eyebrow::before{content:""; width:34px; height:1px; background:var(--amber)}
-  h1.hero{font-family:var(--serif); font-weight:400; font-size:clamp(2.9rem,8vw,6.4rem); line-height:.98;
-    letter-spacing:-.02em; max-width:16ch}
-  h1.hero em{font-style:italic; color:var(--amber)}
-  h1.hero .b{font-weight:600}
-  .hero-sub{max-width:60ch; margin-top:34px; font-size:clamp(1.05rem,2vw,1.3rem); color:var(--muted); line-height:1.6}
-  .hero-sub b{color:var(--paper); font-weight:600}
-  .coords{font-family:var(--mono); font-size:12.5px; color:var(--faint); margin-top:28px; letter-spacing:.05em}
-  .coords span{color:var(--amber)}
-  .cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:42px}
-  .btn{font-family:var(--mono); font-size:13px; letter-spacing:.04em; padding:14px 22px; border:1px solid var(--line);
-    border-radius:2px; transition:all .22s; display:inline-flex; align-items:center; gap:9px}
-  .btn.primary{background:var(--amber); color:var(--ink); border-color:var(--amber); font-weight:600}
-  .btn.primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px -10px var(--amber)}
-  .btn.ghost:hover{border-color:var(--amber); color:var(--amber)}
-
-  /* ── section scaffolding ── */
-  section{padding:96px 0; position:relative}
-  .sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:54px; border-top:1px solid var(--line); padding-top:22px}
-  .sec-num{font-family:var(--mono); font-size:13px; color:var(--amber); letter-spacing:.1em}
-  .sec-title{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,4vw,2.6rem); letter-spacing:-.01em; line-height:1.05}
-  .lead{font-size:clamp(1.15rem,2.4vw,1.5rem); line-height:1.55; max-width:30ch; color:var(--paper); font-family:var(--serif); font-weight:400}
-
-  /* intersection axes */
-  .grid2{display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:start}
-  @media(max-width:820px){ .grid2{grid-template-columns:1fr; gap:36px} }
-  .axes{display:flex; flex-direction:column; gap:0}
-  .axis{display:grid; grid-template-columns:auto 1fr; gap:20px; padding:24px 0; border-top:1px solid var(--line); align-items:start}
-  .axis:last-child{border-bottom:1px solid var(--line)}
-  .axis .k{font-family:var(--mono); font-size:12px; color:var(--amber); padding-top:5px; white-space:nowrap}
-  .axis h3{font-family:var(--serif); font-weight:500; font-size:1.45rem; margin-bottom:6px}
-  .axis p{color:var(--muted); font-size:.98rem}
-
-  /* field notes */
-  .notes{display:flex; flex-direction:column; gap:0}
-  .note{display:grid; grid-template-columns:1fr auto; gap:30px; padding:40px 0; border-top:1px solid var(--line); align-items:center;
-    transition:padding-left .3s}
-  .note:hover{padding-left:12px}
-  .note:last-child{border-bottom:1px solid var(--line)}
-  .note .idx{font-family:var(--mono); font-size:12px; color:var(--faint)}
-  .note h3{font-family:var(--serif); font-weight:500; font-size:clamp(1.4rem,3vw,2rem); margin:8px 0 12px; letter-spacing:-.01em}
-  .note p{color:var(--muted); max-width:64ch}
-  .note p b{color:var(--paper); font-weight:600}
-  .metric{font-family:var(--mono); text-align:right; white-space:nowrap}
-  .metric .big{display:block; font-size:clamp(1.8rem,4vw,2.8rem); color:var(--amber); font-weight:600; line-height:1}
-  .metric .cap{font-size:11px; color:var(--faint); letter-spacing:.08em; margin-top:8px}
-  @media(max-width:680px){ .note{grid-template-columns:1fr; gap:16px} .metric{text-align:left} }
-
-  /* projects */
-  .projects{display:grid; gap:24px}
-  .proj{border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--ink-2);
-    transition:transform .25s,border-color .25s; display:grid; grid-template-columns:1.1fr 1fr}
-  .proj:hover{transform:translateY(-4px); border-color:rgba(243,180,49,.4)}
-  .proj.solo{grid-template-columns:1fr}
-  .proj .media{background:#000; border-right:1px solid var(--line); display:flex; align-items:center; justify-content:center; min-height:240px}
-  .proj .media img{width:100%; height:100%; object-fit:cover; display:block}
-  .proj .body{padding:32px 34px}
-  .proj .tag{font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:var(--amber); text-transform:uppercase}
-  .proj h3{font-family:var(--serif); font-weight:500; font-size:1.7rem; margin:12px 0 12px}
-  .proj p{color:var(--muted); font-size:.97rem; margin-bottom:18px}
-  .stack{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
-  .stack span{font-family:var(--mono); font-size:11px; color:var(--faint); border:1px solid var(--line); padding:4px 9px; border-radius:2px}
-  .proj .links{display:flex; gap:18px; font-family:var(--mono); font-size:12.5px}
-  .proj .links a{color:var(--amber); border-bottom:1px solid transparent; transition:border-color .2s; padding-bottom:2px}
-  .proj .links a:hover{border-color:var(--amber)}
-  @media(max-width:760px){ .proj,.proj.solo{grid-template-columns:1fr} .proj .media{border-right:none; border-bottom:1px solid var(--line)} }
-
-  /* signals */
-  .signals{display:grid; grid-template-columns:repeat(2,1fr); gap:0 60px}
-  @media(max-width:680px){ .signals{grid-template-columns:1fr} }
-  .sig{display:grid; grid-template-columns:auto 1fr; gap:16px; padding:18px 0; border-top:1px solid var(--line); align-items:baseline}
-  .sig .y{font-family:var(--mono); font-size:12px; color:var(--amber)}
-  .sig p{font-size:.96rem} .sig p b{font-weight:600}
-  .sig p span{color:var(--muted)}
-
-  /* about / colophon */
-  .about p{font-size:clamp(1.1rem,2.2vw,1.35rem); line-height:1.65; max-width:54ch; color:var(--paper); font-family:var(--serif); font-weight:400}
-  .about p + p{margin-top:22px}
-  .about .muted{color:var(--muted)}
-  .contact{display:flex; flex-wrap:wrap; gap:14px; margin-top:40px}
-
-  footer{border-top:1px solid var(--line); padding:40px 0; margin-top:40px}
-  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center;
-    font-family:var(--mono); font-size:12px; color:var(--faint); letter-spacing:.04em}
-  footer a:hover{color:var(--amber)}
-
-  /* reveal */
-  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1; transform:none}
-  @media(prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  footer.closing > .wrap { height: auto; gap: var(--s-9); }
+  footer.closing .closing__cta { flex: none; }
+  @media (max-width: 639px) { #platform .frame--band { height: 260px; } }
 </style>
 </head>
 <body>
+<!-- type: software
+     deal: hero collage, nav nav-centre (dealt nav-cards: no photographs for its panels), close: head row only (the name set wide overlapped the links in a short window: user feedback), footer footer-columns (re-dealt: footer-statement drew Email Ayush in a second colour),
+     rhythm surface-pairs, buttons solid, mark stack, ground sky; palette and type: the client's own (the published "engineer's atlas": ink #0b0c0f, paper #ece8df, amber #f3b431; Fraunces, Hanken Grotesk, JetBrains Mono), by user direction;
+     effect grain-gradient (hero art), card grounds gradient-mesh (ops); section grounds none (bg-band and bg-mist were dealt, dropped: their padding broke the one gap between sections)
+     moments: line-carries-colour (#platform, onto the surface ground); letters-assemble removed (its statement section read as empty: user feedback); order hero, agent, evals, ops, platform, work, background, projects, clips -->
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">AYUSH&nbsp;SHARMA<b>.</b></a>
-    <div class="navlinks">
-      <a href="#intersection">Approach</a>
-      <a href="#fieldnotes">Field&nbsp;Notes</a>
-      <a href="#platform">Platform</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a class="ext" href="Ayush_Sharma_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-      <a class="ext" href="https://github.com/asharma353" target="_blank" rel="noopener">GitHub</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Ayush Sharma</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#agent">Agent</a></div>
+      <div class="nav__item"><a class="nav__link" href="#evals">Evals</a></div>
+      <div class="nav__item"><a class="nav__link" href="#platform">Platform</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="Ayush_Sharma_Resume.pdf">Résumé</a>
+      <a class="btn btn--primary" href="mailto:ayush.ece@outlook.com">Email Ayush</a>
     </div>
-  </div>
-</nav>
-
-<header id="top">
-  <div class="wrap">
-    <div class="eyebrow reveal">PRINCIPAL DATA SCIENTIST · ML / AI ENGINEER</div>
-    <h1 class="hero reveal" style="transition-delay:.08s">I make planet-scale <br>location data <em>think</em>.</h1>
-    <p class="hero-sub reveal" style="transition-delay:.16s">Nine years at Mogean — from its <b>first data hire</b> to <b>Principal</b> — building the geospatial ML platform behind the business: distributed spatial joins, advertising-attribution forecasting, and, lately, <b>LLM &amp; agentic systems</b>.</p>
-    <div class="coords reveal" style="transition-delay:.24s">📍 <span>40.7128° N</span> &nbsp;<span>74.0060° W</span> &nbsp;·&nbsp; geohash <span>dr5reg</span> &nbsp;·&nbsp; New York &nbsp;·&nbsp; est. 2016</div>
-    <div class="cta reveal" style="transition-delay:.32s">
-      <a class="btn primary" href="#projects">See the work ↓</a>
-      <a class="btn ghost" href="Ayush_Sharma_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-      <a class="btn ghost" href="https://github.com/asharma353" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
-<!-- 01 INTERSECTION -->
-<section id="intersection">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title">The intersection</h2></div>
-    <div class="grid2">
-      <p class="lead reveal">Most people pick one. The rare seam is holding all three at once.</p>
-      <div class="axes reveal" style="transition-delay:.1s">
-        <div class="axis"><div class="k">/ scale</div><div><h3>Geospatial ML at terabyte scale</h3><p>Distributed spatial joins, geohash indexing, entity resolution over multi-terabyte location data on EMR — the part most "AI engineers" never touch.</p></div></div>
-        <div class="axis"><div class="k">/ frontier</div><div><h3>LLM &amp; agentic systems</h3><p>Fine-tuned open models, RAG, agent evaluation, context engineering, and MCP tooling — shipped to production, not just prototyped.</p></div></div>
-        <div class="axis"><div class="k">/ ownership</div><div><h3>The whole lifecycle</h3><p>Client problem → dataset design → model → deployment → dashboard. I own the seam between research and a system someone depends on daily.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 FIELD NOTES -->
-<section id="fieldnotes">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">Field notes</h2></div>
-    <div class="notes">
-      <div class="note reveal">
-        <div><div class="idx">№ 01 — distributed systems</div><h3>The joins that wouldn't scale</h3>
-          <p>Terabyte spatial joins kept dying — Sedona's spatial partitioners <b>OOM'd and hung</b> at production scale. I re-architected them as <b>geohash equi-joins</b>, trading a clever-but-fragile abstraction for one that maps to how Spark actually shuffles. The whole class of failures disappeared.</p></div>
-        <div class="metric"><span class="big">−⅓</span><span class="cap">JOB RUNTIME · 0 OOM</span></div>
-      </div>
-      <div class="note reveal">
-        <div><div class="idx">№ 02 — platform</div><h3>Three forks, one spine</h3>
-          <p>Three divergent forked EMR codebases meant every fix happened three times. I unified them into a shared <b>orchestration layer</b> via a <b>strangler-fig migration</b> — additive, parity-tested across all 12 production configs — with CI/CD from GitHub Actions to ECR replacing manual deploys.</p></div>
-        <div class="metric"><span class="big">3→1</span><span class="cap">CODEBASES · 12/12 PARITY</span></div>
-      </div>
-      <div class="note reveal">
-        <div><div class="idx">№ 03 — ML in the business</div><h3>Proving the ad worked</h3>
-          <p>Built an end-to-end <b>attribution-forecasting pipeline</b> on SageMaker with automated model/data-drift and overfitting monitoring, plus a framework to measure campaign efficacy — giving clients the evidence to commit bigger budgets with confidence.</p></div>
-        <div class="metric"><span class="big">2.5×</span><span class="cap">MEASURED MEDIA SPEND</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 PLATFORM WORK -->
-<section id="platform">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">Platform work @ Mogean</h2></div>
-    <p class="reveal" style="color:var(--muted);max-width:64ch;margin:-34px 0 42px;font-family:var(--serif);font-size:1.05rem">The core of the role — proprietary, so described rather than linked. This is the geospatial ML platform the business runs on.</p>
-    <div class="projects">
-
-      <div class="proj reveal">
-        <div class="media" style="padding:0">
-          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;min-height:240px;display:block">
-            <defs><radialGradient id="poiGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f3b431" stop-opacity="0.65"/><stop offset="100%" stop-color="#f3b431" stop-opacity="0"/></radialGradient></defs>
-            <rect width="480" height="300" fill="#0b0d12"/>
-            <path d="M0,212 Q90,184 165,206 T362,202 L480,232 L480,300 L0,300 Z" fill="#10141b" opacity="0.7"/>
-            <circle cx="392" cy="74" r="44" fill="#0e1219"/>
-            <g stroke="#ece8df" stroke-opacity="0.06" stroke-width="1">
-              <line x1="0" y1="72" x2="480" y2="58"/><line x1="0" y1="150" x2="480" y2="140"/><line x1="0" y1="232" x2="480" y2="246"/>
-              <line x1="82" y1="0" x2="96" y2="300"/><line x1="205" y1="0" x2="214" y2="300"/><line x1="332" y1="0" x2="322" y2="300"/>
-              <line x1="0" y1="8" x2="480" y2="296" stroke-opacity="0.035"/>
-            </g>
-            <g fill="#9b9a92">
-              <circle cx="58" cy="98" r="2.4"/><circle cx="124" cy="58" r="2.4"/><circle cx="152" cy="132" r="2.4"/><circle cx="95" cy="192" r="2.4"/>
-              <circle cx="224" cy="92" r="2.4"/><circle cx="252" cy="172" r="2.4"/><circle cx="302" cy="112" r="2.4"/><circle cx="352" cy="202" r="2.4"/>
-              <circle cx="414" cy="152" r="2.4"/><circle cx="436" cy="92" r="2"/><circle cx="182" cy="222" r="2"/><circle cx="284" cy="242" r="2"/>
-              <circle cx="142" cy="172" r="2"/><circle cx="324" cy="58" r="2"/><circle cx="396" cy="244" r="2"/>
-            </g>
-            <g><circle cx="110" cy="120" r="12" fill="url(#poiGlow)"/><circle cx="110" cy="120" r="3" fill="#f3b431"/>
-               <circle cx="338" cy="150" r="12" fill="url(#poiGlow)"/><circle cx="338" cy="150" r="3" fill="#f3b431"/></g>
-            <circle cx="384" cy="116" r="15" fill="#f3b431" fill-opacity="0.15" stroke="#f3b431" stroke-opacity="0.5"/>
-            <text x="384" y="120" text-anchor="middle" font-family="monospace" font-size="11" fill="#f3b431">23</text>
-            <g transform="translate(206,132)"><circle cx="0" cy="0" r="16" fill="url(#poiGlow)"/>
-              <path d="M0,-22 c-7,0 -12,5 -12,12 c0,8 12,20 12,20 c0,0 12,-12 12,-20 c0,-7 -5,-12 -12,-12 z" fill="#f3b431"/><circle cx="0" cy="-10" r="4" fill="#0b0d12"/></g>
-            <g transform="translate(150,78)"><rect width="120" height="40" rx="5" fill="#15171d" stroke="#ece8df" stroke-opacity="0.13"/>
-              <circle cx="15" cy="14" r="5" fill="#f3b431"/><text x="28" y="17" font-family="sans-serif" font-size="10" fill="#ece8df">Coffee Shop</text>
-              <text x="15" y="31" font-family="monospace" font-size="8.5" fill="#9b9a92">★ 4.6 · open now</text></g>
-            <g transform="translate(16,16)"><rect width="94" height="22" rx="11" fill="#0b0d12" fill-opacity="0.85" stroke="#f3b431" stroke-opacity="0.4"/>
-              <text x="47" y="15.5" text-anchor="middle" font-family="monospace" font-size="11" fill="#f3b431">~22M POIs</text></g>
-          </svg>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="coords">geohash <b>dr5reg</b> · New York · mapping places from 2016</p>
+        <h1 id="hero-h">LLM agents for planet-scale <em>location data</em></h1>
+        <p class="hero__lead">I am an applied AI engineer. I build the agents that answer client questions about 22M U.S. places, the evals that gate them, and the Spark platform under them.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:ayush.ece@outlook.com">Email Ayush<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="Ayush_Sharma_Resume.pdf" download>Download résumé</a>
         </div>
-        <div class="body">
-          <div class="tag">Geospatial ETL · Entity Resolution</div>
-          <h3>POI Master Pipeline</h3>
-          <p>A unified U.S. points-of-interest dataset at commercial-grade scale (~22M records). Reconciles authoritative brand-store locations (40+ custom site extractors) with Foursquare + Overture Maps and federal registries (FDIC, CMS, NCES, FAA) via a multi-tier entity-matching cascade, deterministic dedup, and sub-location parent-linking (100% link rate). Every record is quality-scored (recency × stability × source confidence) and refreshed monthly by a self-supervising agentic loop.</p>
-          <div class="stack"><span>Python</span><span>SQLAlchemy/Alembic</span><span>GeoPandas</span><span>geohash</span><span>PyArrow</span><span>agentic loop</span></div>
-          <div class="links"><span style="color:var(--faint)">Private · Mogean</span></div>
+        <p class="hero__proof">After the POI Data Agent shipped, client questions tripled.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="The POI Data Agent answering a question about store visits, with the checks that passed on the answer"
+        data-fx="grain-gradient" data-fx-seed="7" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
+        <div class="ly-piece ly-piece--main hero-shot" aria-hidden="true">
+          <img src="assets/media/poi-data-agent-poster.jpg" alt="" width="1280" height="606" fetchpriority="high">
+        </div>
+        <div class="ly-piece ly-piece--note note-card" aria-hidden="true" data-ly-steps="700">
+          <div class="note-card__row"><h5>Checks on this answer</h5><span class="note-card__chip" data-step data-step-at="4">Passed</span></div>
+          <div class="note-card__line" data-step><i>✓</i><span><b>Read-only SQL</b>, estimated visits</span></div>
+          <div class="note-card__line" data-step><i>✓</i><span><b>Verified</b> against the query result</span></div>
+          <div class="note-card__line" data-step><i>✓</i><span>Map moved in <b>19 ms</b></span></div>
         </div>
       </div>
+    </div></div>
+  </section>
 
-      <div class="proj reveal">
-        <div class="media" style="padding:0">
-          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;min-height:240px;display:block">
-            <rect width="480" height="300" fill="#0b0d12"/>
-            <g transform="translate(28,30)"><rect width="424" height="36" rx="8" fill="#15171d" stroke="#ece8df" stroke-opacity="0.12"/>
-              <text x="16" y="23" font-family="sans-serif" font-size="11.5" fill="#9b9a92">&#8220;visits by day of week, last quarter&#8221;</text>
-              <g transform="translate(390,8)"><rect width="22" height="20" rx="5" fill="#f3b431"/><path d="M7,6 l8,4 l-8,4 z" fill="#0b0d12"/></g></g>
-            <g transform="translate(28,92)"><text x="0" y="0" font-family="monospace" font-size="8.5" fill="#6d6c66">VISITS / DAY</text>
-              <line x1="0" y1="120" x2="276" y2="120" stroke="#ece8df" stroke-opacity="0.12"/>
-              <g fill="#f3b431"><rect x="6" y="66" width="28" height="54" rx="2" fill-opacity="0.5"/><rect x="44" y="52" width="28" height="68" rx="2" fill-opacity="0.6"/><rect x="82" y="42" width="28" height="78" rx="2" fill-opacity="0.7"/><rect x="120" y="60" width="28" height="60" rx="2" fill-opacity="0.6"/><rect x="158" y="32" width="28" height="88" rx="2"/><rect x="196" y="20" width="28" height="100" rx="2"/><rect x="234" y="46" width="28" height="74" rx="2" fill-opacity="0.7"/></g>
-              <g font-family="monospace" font-size="7.5" fill="#6d6c66"><text x="14" y="132">M</text><text x="52" y="132">T</text><text x="90" y="132">W</text><text x="128" y="132">T</text><text x="166" y="132">F</text><text x="204" y="132">S</text><text x="242" y="132">S</text></g></g>
-            <g transform="translate(328,92)"><text x="0" y="0" font-family="monospace" font-size="8.5" fill="#6d6c66">AI SUMMARY</text>
-              <rect x="0" y="8" width="124" height="120" rx="6" fill="#13161d" stroke="#ece8df" stroke-opacity="0.1"/>
-              <g font-family="sans-serif" font-size="9" fill="#9b9a92"><text x="11" y="28">Weekend traffic peaks,</text><text x="11" y="42">~2&#215; the weekday average.</text><text x="11" y="62">Saturday is the single</text><text x="11" y="76">busiest day of the week.</text></g>
-              <g transform="translate(11,92)"><rect width="62" height="17" rx="8" fill="#f3b431" fill-opacity="0.14" stroke="#f3b431" stroke-opacity="0.3"/><text x="31" y="12" text-anchor="middle" font-family="monospace" font-size="8" fill="#f3b431">export &#8595;</text></g></g>
-          </svg>
-        </div>
-        <div class="body">
-          <div class="tag">NL→SQL · Geospatial Analytics</div>
-          <h3>Visitor-Analytics Portal</h3>
-          <p>A natural-language analytics portal for a retail-analytics client: business users ask questions in plain English, and the system converts them to <em>validated</em> SQL (injection + cost guards), runs them on AWS Athena over foot-traffic time-series, and returns charts, AI summaries, and exports. Containerized Gradio on AWS App Runner with autoscaling and GitHub Actions → ECR CI/CD.</p>
-          <div class="stack"><span>Claude</span><span>AWS Athena</span><span>Gradio</span><span>App Runner</span><span>Docker</span><span>GitHub Actions</span></div>
-          <div class="links"><span style="color:var(--faint)">Private · client work</span></div>
+  <section class="section" id="agent" aria-labelledby="agent-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="d">01 · The agent</p>
+      <div class="grid grid--top">
+        <h2 id="agent-h" class="span-5">POI Data Agent: ask about visits, see the map</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>A client types a question in plain English. The agent writes read-only SQL, checks the result and moves the map. Answers arrive in under 10 seconds, LLM cost fell 60% and daily questions tripled.</p>
+          <a class="link" href="#evals">See how each change is checked</a>
         </div>
       </div>
-
-      <div class="proj reveal">
-        <div class="media" style="padding:0">
-          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;min-height:240px;display:block">
-            <rect width="480" height="300" fill="#0b0d12"/>
-            <g stroke="#ece8df" stroke-opacity="0.06" stroke-width="1"><line x1="0" y1="92" x2="480" y2="80"/><line x1="0" y1="172" x2="480" y2="182"/><line x1="120" y1="0" x2="132" y2="300"/><line x1="300" y1="0" x2="292" y2="300"/></g>
-            <path d="M150,112 L322,96 L356,202 L186,226 Z" fill="#f3b431" fill-opacity="0.08" stroke="#f3b431" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <g fill="#f3b431"><circle cx="150" cy="112" r="3"/><circle cx="322" cy="96" r="3"/><circle cx="356" cy="202" r="3"/><circle cx="186" cy="226" r="3"/></g>
-            <g fill="#f3b431"><circle cx="222" cy="142" r="3.5"/><circle cx="282" cy="162" r="3.5"/><circle cx="242" cy="192" r="3.5"/><circle cx="300" cy="132" r="3.5"/></g>
-            <g fill="#6d6c66"><circle cx="80" cy="122" r="2.5"/><circle cx="110" cy="242" r="2.5"/><circle cx="402" cy="112" r="2.5"/><circle cx="420" cy="222" r="2.5"/><circle cx="60" cy="64" r="2.5"/></g>
-            <g transform="translate(20,20)"><rect width="196" height="30" rx="8" fill="#13161d" stroke="#ece8df" stroke-opacity="0.12"/>
-              <text x="12" y="19" font-family="sans-serif" font-size="10" fill="#9b9a92">filter category / brand&#8230;</text>
-              <circle cx="180" cy="15" r="5" fill="none" stroke="#9b9a92" stroke-opacity="0.5"/></g>
-            <g font-family="sans-serif" font-size="9.5" transform="translate(20,58)">
-              <g><rect width="82" height="21" rx="10" fill="#f3b431" fill-opacity="0.16" stroke="#f3b431" stroke-opacity="0.4"/><text x="12" y="14.5" fill="#f3b431">Restaurants</text><text x="70" y="14.5" fill="#f3b431">&#215;</text></g>
-              <g transform="translate(90,0)"><rect width="56" height="21" rx="10" fill="#f3b431" fill-opacity="0.16" stroke="#f3b431" stroke-opacity="0.4"/><text x="12" y="14.5" fill="#f3b431">Retail</text><text x="46" y="14.5" fill="#f3b431">&#215;</text></g></g>
-            <g transform="translate(296,236)"><rect width="166" height="44" rx="8" fill="#13161d" stroke="#ece8df" stroke-opacity="0.1"/>
-              <text x="13" y="20" font-family="sans-serif" font-size="10" fill="#ece8df">4 POIs in selection</text>
-              <text x="13" y="34" font-family="monospace" font-size="8.5" fill="#f3b431">foot-traffic &#10003; · export csv</text></g>
-          </svg>
-        </div>
-        <div class="body">
-          <div class="tag">Geospatial UI · LLM filtering</div>
-          <h3>POI Explorer</h3>
-          <p>An interactive location explorer: draw a polygon on a map, then filter 1,200+ Foursquare categories and 1,700+ brands by natural language (LLM-powered semantic + fuzzy matching) and pull per-location foot-traffic. High-precision coordinate handling end to end; deployed serverless on Modal against an AWS Lambda geospatial backend.</p>
-          <div class="stack"><span>Gradio</span><span>Folium/Leaflet</span><span>Claude Haiku</span><span>Modal</span><span>AWS Lambda</span></div>
-          <div class="links"><span style="color:var(--faint)">Private · Mogean</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- 04 PROJECTS -->
-<section id="projects">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title">Open source</h2></div>
-    <div class="projects">
-      <div class="proj reveal">
-        <div class="media"><img src="assets/media/patent-assist-demo.gif" alt="Patent Assist demo — similarity search and overlap detection" loading="lazy" /></div>
-        <div class="body">
-          <div class="tag">Agentic · NLP · Full-stack</div>
-          <h3>Patent Assist</h3>
-          <p>Draft a patent through a guided conversation, then automatically surface similar prior art and the <em>exact</em> overlapping language — and rewrite it. TF-IDF/cosine similarity scoring, n-gram + LCS overlap detection, and Claude-generated revisions with accuracy &amp; overlap-reduction scores.</p>
-          <div class="stack"><span>Claude</span><span>React</span><span>Node/Express</span><span>Tavily</span><span>Redis</span></div>
-          <div class="links"><a href="https://github.com/asharma353/ai-patent-assistant" target="_blank" rel="noopener">View on GitHub ↗</a></div>
-        </div>
-      </div>
-
-      <div class="proj reveal">
-        <div class="media" style="padding:0">
-          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;min-height:240px;display:block">
-            <rect width="480" height="300" fill="#0b0d12"/>
-            <g transform="translate(28,38)"><rect width="252" height="48" rx="13" fill="#15171d" stroke="#ece8df" stroke-opacity="0.1"/>
-              <text x="16" y="22" font-family="sans-serif" font-size="11.5" fill="#ece8df">Guten Tag! Was darf es sein?</text>
-              <text x="16" y="38" font-family="sans-serif" font-size="9.5" fill="#6d6c66" font-style="italic">Bäckerei · the barista</text></g>
-            <g transform="translate(200,102)"><rect width="252" height="34" rx="13" fill="#f3b431" fill-opacity="0.14" stroke="#f3b431" stroke-opacity="0.35"/>
-              <text x="18" y="22" font-family="sans-serif" font-size="11.5" fill="#ece8df">Ein Brötchen, bitte.</text></g>
-            <g transform="translate(28,156)"><text x="0" y="9" font-family="monospace" font-size="9" fill="#9b9a92">PRONUNCIATION</text>
-              <rect x="0" y="16" width="176" height="6" rx="3" fill="#1a1d25"/><rect x="0" y="16" width="140" height="6" rx="3" fill="#f3b431"/>
-              <text x="184" y="22" font-family="monospace" font-size="9" fill="#f3b431">78%</text></g>
-            <g transform="translate(238,184)"><circle cx="0" cy="0" r="26" fill="#f3b431"/><rect x="-6" y="-13" width="12" height="19" rx="6" fill="#0b0d12"/>
-              <path d="M-10,-2 a10,10 0 0,0 20,0" stroke="#0b0d12" stroke-width="2.2" fill="none"/><line x1="0" y1="8" x2="0" y2="14" stroke="#0b0d12" stroke-width="2.2"/></g>
-            <g transform="translate(300,156)"><rect width="152" height="58" rx="8" fill="#15171d" stroke="#ece8df" stroke-opacity="0.1"/>
-              <text x="14" y="22" font-family="sans-serif" font-size="12" fill="#ece8df">das Brötchen</text>
-              <text x="14" y="37" font-family="sans-serif" font-size="9.5" fill="#9b9a92">the bread roll</text>
-              <text x="14" y="50" font-family="monospace" font-size="8" fill="#f3b431">FSRS · due in 2d</text></g>
-          </svg>
-        </div>
-        <div class="body">
-          <div class="tag">Systems · Local-first · Voice</div>
-          <h3>Sprachpartner</h3>
-          <p>A local-first German-fluency desktop app for the gap between understanding and speaking. A native Tauri shell drives a Python ML sidecar over JSON-line IPC: Claude voice roleplay, Whisper STT, and an FSRS-6 spaced-repetition engine seeded from your own sessions.</p>
-          <div class="stack"><span>Tauri</span><span>Svelte</span><span>Python</span><span>Claude</span><span>faster-whisper</span><span>SQLite</span></div>
-          <div class="links"><a href="https://github.com/asharma353/sprachpartner" target="_blank" rel="noopener">View on GitHub ↗</a></div>
-        </div>
-      </div>
-
-      <div class="proj reveal">
-        <div class="media" style="padding:0">
-          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;min-height:240px;display:block">
-            <rect width="480" height="300" fill="#0b0d12"/>
-            <text x="28" y="38" font-family="Georgia,serif" font-size="15" fill="#ece8df">Your habit plan</text>
-            <g transform="translate(320,26)"><rect width="130" height="22" rx="11" fill="#15171d" stroke="#ece8df" stroke-opacity="0.12"/><circle cx="14" cy="11" r="4" fill="#f3b431"/><text x="24" y="14.5" font-family="monospace" font-size="8.5" fill="#9b9a92">agentic RAG</text></g>
-            <g font-family="sans-serif" font-size="11">
-              <g transform="translate(28,62)"><circle cx="7" cy="7" r="8" fill="#f3b431" fill-opacity="0.18" stroke="#f3b431" stroke-opacity="0.5"/><text x="7" y="10.5" text-anchor="middle" font-size="9" fill="#f3b431">1</text><text x="26" y="11" fill="#ece8df">Make it obvious — habit stacking</text></g>
-              <g transform="translate(28,90)"><circle cx="7" cy="7" r="8" fill="#f3b431" fill-opacity="0.18" stroke="#f3b431" stroke-opacity="0.5"/><text x="7" y="10.5" text-anchor="middle" font-size="9" fill="#f3b431">2</text><text x="26" y="11" fill="#ece8df">Make it easy — the two-minute rule</text></g>
-              <g transform="translate(28,118)"><circle cx="7" cy="7" r="8" fill="#f3b431" fill-opacity="0.18" stroke="#f3b431" stroke-opacity="0.5"/><text x="7" y="10.5" text-anchor="middle" font-size="9" fill="#f3b431">3</text><text x="26" y="11" fill="#ece8df">Make it satisfying — track the streak</text></g>
-            </g>
-            <g transform="translate(28,168)"><text x="0" y="0" font-family="monospace" font-size="8.5" fill="#6d6c66">THE LOOP</text>
-              <g font-family="monospace" font-size="10" fill="#f3b431">
-                <rect x="0" y="10" width="70" height="26" rx="13" fill="none" stroke="#f3b431" stroke-opacity="0.4"/><text x="35" y="27" text-anchor="middle">cue</text>
-                <text x="80" y="28" fill="#6d6c66">&#8594;</text>
-                <rect x="96" y="10" width="92" height="26" rx="13" fill="none" stroke="#f3b431" stroke-opacity="0.4"/><text x="142" y="27" text-anchor="middle">routine</text>
-                <text x="198" y="28" fill="#6d6c66">&#8594;</text>
-                <rect x="214" y="10" width="92" height="26" rx="13" fill="none" stroke="#f3b431" stroke-opacity="0.4"/><text x="260" y="27" text-anchor="middle">reward</text>
-              </g></g>
-          </svg>
-        </div>
-        <div class="body">
-          <div class="tag">Agentic RAG · Serverless</div>
-          <h3>Atomic Habits Coach</h3>
-          <p>An agentic RAG habit coach. A LlamaIndex function-calling agent routes between a vector tool (specific lookups) and a summary tool (holistic synthesis) over a source book, then GPT-4o turns retrieval into a plan mapped onto your actual routine — deployed serverless on Modal.</p>
-          <div class="stack"><span>LlamaIndex</span><span>GPT-4o</span><span>Gradio</span><span>Modal</span><span>FastAPI</span></div>
-          <div class="links"><a href="https://github.com/asharma353/atomic-habits-rag" target="_blank" rel="noopener">View on GitHub ↗</a></div>
-        </div>
-      </div>
-
-      <div class="proj reveal">
-        <div class="media"><img src="assets/media/marble-demo.gif" alt="Medieval Worlds — generated 3D Gaussian-splat gallery" loading="lazy" /></div>
-        <div class="body">
-          <div class="tag">Generative 3D · Spatial AI</div>
-          <h3>Marble World Tour</h3>
-          <p>Generate explorable 3D worlds from a sentence. Built on World Labs' Marble API (text → Gaussian-splat scenes) with a browser gallery (Three.js + Spark) that auto-discovers every world, lets you drag to look around, and records a cinematic tour. <em>Soma Capital hackathon.</em></p>
-          <div class="stack"><span>World Labs Marble</span><span>Three.js</span><span>Spark</span><span>Python</span><span>Node</span></div>
-          <div class="links"><a href="https://github.com/asharma353/marble-world-tour" target="_blank" rel="noopener">View on GitHub ↗</a></div>
-        </div>
-      </div>
-
-      <div class="proj reveal">
-        <div class="media" style="padding:0">
-          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;min-height:240px;display:block">
-            <rect width="480" height="300" fill="#0b0d12"/>
-            <g transform="translate(26,32)" font-family="monospace" font-size="8.5">
-              <line x1="10" y1="9" x2="430" y2="9" stroke="#ece8df" stroke-opacity="0.1"/>
-              <g><circle cx="10" cy="9" r="7" fill="#1a1d25" stroke="#9b9a92" stroke-opacity="0.4"/><text x="10" y="12" text-anchor="middle" fill="#9b9a92">1</text><text x="10" y="28" text-anchor="middle" fill="#6d6c66">upload</text></g>
-              <g transform="translate(105,0)"><circle cx="10" cy="9" r="7" fill="#1a1d25" stroke="#9b9a92" stroke-opacity="0.4"/><text x="10" y="12" text-anchor="middle" fill="#9b9a92">2</text><text x="10" y="28" text-anchor="middle" fill="#6d6c66">analyze</text></g>
-              <g transform="translate(210,0)"><circle cx="10" cy="9" r="7" fill="#1a1d25" stroke="#9b9a92" stroke-opacity="0.4"/><text x="10" y="12" text-anchor="middle" fill="#9b9a92">3</text><text x="10" y="28" text-anchor="middle" fill="#6d6c66">ask</text></g>
-              <g transform="translate(315,0)"><circle cx="10" cy="9" r="9" fill="#f3b431"/><text x="10" y="12.5" text-anchor="middle" fill="#0b0d12">4</text><text x="10" y="29" text-anchor="middle" fill="#f3b431">generate</text></g>
-              <g transform="translate(420,0)"><circle cx="10" cy="9" r="7" fill="#1a1d25" stroke="#9b9a92" stroke-opacity="0.4"/><text x="10" y="12" text-anchor="middle" fill="#9b9a92">5</text><text x="10" y="28" text-anchor="middle" fill="#6d6c66">export</text></g>
-            </g>
-            <g transform="translate(40,84)"><rect width="400" height="184" rx="8" fill="#13161d" stroke="#ece8df" stroke-opacity="0.1"/>
-              <text x="18" y="26" font-family="monospace" font-size="10" fill="#9b9a92">generated_evaluators.py</text>
-              <line x1="18" y1="36" x2="382" y2="36" stroke="#ece8df" stroke-opacity="0.08"/>
-              <g font-family="monospace" font-size="10">
-                <g transform="translate(18,50)"><rect width="14" height="14" rx="3" fill="#7CFF9B" fill-opacity="0.15" stroke="#7CFF9B" stroke-opacity="0.5"/><path d="M3,7 l3,3 l5,-6" stroke="#7CFF9B" stroke-width="1.6" fill="none"/><text x="24" y="11.5" fill="#ece8df">assert_no_pii(output)</text><text x="330" y="11.5" fill="#7CFF9B">PASS</text></g>
-                <g transform="translate(18,74)"><rect width="14" height="14" rx="3" fill="#7CFF9B" fill-opacity="0.15" stroke="#7CFF9B" stroke-opacity="0.5"/><path d="M3,7 l3,3 l5,-6" stroke="#7CFF9B" stroke-width="1.6" fill="none"/><text x="24" y="11.5" fill="#ece8df">regex_match(citation)</text><text x="330" y="11.5" fill="#7CFF9B">PASS</text></g>
-                <g transform="translate(18,98)"><rect width="14" height="14" rx="3" fill="#f3b431" fill-opacity="0.15" stroke="#f3b431" stroke-opacity="0.5"/><text x="24" y="11.5" fill="#ece8df">judge: answer_grounded?</text><text x="336" y="11.5" fill="#f3b431">LLM</text></g>
-                <text x="18" y="134" fill="#6d6c66">// + 14 synthetic test cases</text>
-              </g>
-              <g transform="translate(18,150)"><rect width="132" height="22" rx="5" fill="#f3b431"/><text x="66" y="15" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0b0d12">Export package &#8595;</text></g>
-            </g>
-          </svg>
-        </div>
-        <div class="body">
-          <div class="tag">LLM Evals · Full-stack</div>
-          <h3>EvalForge</h3>
-          <p>Point it at your LLM app and get a tailored eval suite. It detects your model call sites via AST, asks targeted questions about failure modes, and generates binary evaluators (cost-tiered: assertions → regex → LLM-judge) plus synthetic test data — exportable as a Python package. Grounded in the Husain &amp; Shankar AI-Evals methodology.</p>
-          <div class="stack"><span>Next.js</span><span>FastAPI</span><span>tree-sitter</span><span>Claude</span><span>OpenAI</span></div>
-          <div class="links"><a href="https://github.com/asharma353/evalforge" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      <div class="frame clip-frame clip-frame--wide fill">
+        <div class="clip">
+          <video controls playsinline preload="none" poster="assets/media/poi-data-agent-poster.jpg" aria-label="Screen recording of the POI Data Agent answering two questions about store visits on a map"><source src="assets/media/poi-data-agent.mp4" type="video/mp4"></video>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 05 SIGNALS -->
-<section id="signals">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">05</span><h2 class="sec-title">Signals</h2></div>
-    <div class="signals reveal">
-      <div class="sig"><div class="y">1st</div><p><b>Microsoft Hackathon</b> <span>— winning model predicting housing-market listing time &amp; price</span></p></div>
-      <div class="sig"><div class="y">top 1%</div><p><b>Prompt Olympics</b>, AI Tinkerers NYC <span>— 3rd place across four elimination rounds</span></p></div>
-      <div class="sig"><div class="y">mic</div><p><b>Podcast guest</b> <span>— The Artificial Intelligence Podcast (MLOps &amp; bias); TAG Data Talk</span></p></div>
-      <div class="sig"><div class="y">judge</div><p><b>HackGT5</b> &amp; Fulton County STEM <span>— judged AI / applied-science tracks</span></p></div>
-      <div class="sig"><div class="y">aws</div><p><b>AWS Certified</b> <span>— ML Specialty · Solutions Architect · Cloud Practitioner</span></p></div>
-      <div class="sig"><div class="y">edu</div><p><b>M.S. ECE, Georgia Tech</b> <span>— B.S. Electronics &amp; Communication Engineering</span></p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">06</span><h2 class="sec-title">Colophon</h2></div>
-    <div class="about reveal">
-      <p>I was Mogean's first data hire. Nine years later, the geospatial ML platform I built is the system the business runs on. <span class="muted">Along the way I learned the hard part is rarely the model — it's the seam between a research idea and a system someone trusts at 3 a.m.</span></p>
-      <p class="muted">Lately I'm most interested in where distributed data systems meet LLM agents: retrieval that actually scales, agents that route instead of guess, and evaluation you can defend. Based in New York. Open to Principal DS, AI Engineer, and ML Engineer roles.</p>
-      <div class="contact">
-        <a class="btn primary" href="mailto:ayush.ece@outlook.com">Email me ↗</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/ayushsharma1" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn ghost" href="https://github.com/asharma353" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn ghost" href="Ayush_Sharma_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a>
+  <section class="section" id="evals" aria-labelledby="evals-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="dr">02 · Evals</p>
+      <div class="grid grid--top">
+        <h2 id="evals-h" class="span-5">Every agent change runs against 100 real traces</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>A change to a prompt, a guardrail or the routing rule starts a run. The golden set replays 100 production traces, and a failed check stops the merge.</p>
+          <a class="link" href="https://github.com/asharma353/rag-eval-harness">Read the eval method on GitHub</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="A list of eval runs for agent changes beside one run of the golden set, with every trace file passed" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Running" data-done="Passed">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Evals <i>/</i> <b>Runs</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Runs</span>
+                <span class="ui-win__nav">Failed</span>
+                <span class="ui-win__nav">Judged</span>
+                <span class="ui-win__label">Sets</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Golden</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Flagged</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Change</span><span>Detail</span><span>Status</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RT</span><span class="ui-win__who">Routing rule</span><span class="ui-win__sub">Send brand questions to the fast lane</span><span class="ui-win__st" data-st>Running</span><span class="ui-win__age">now</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">PR</span><span class="ui-win__who">Prompt</span><span class="ui-win__sub">Shorter SQL plan for visit counts</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GR</span><span class="ui-win__who">Guardrail</span><span class="ui-win__sub">Block questions about other clients</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">3h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">PR</span><span class="ui-win__who">Prompt</span><span class="ui-win__sub">Ask before a date range is guessed</span><span class="ui-win__st is-you" data-st>Failed</span><span class="ui-win__age">5h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SC</span><span class="ui-win__who">Schema</span><span class="ui-win__sub">New column for dwell time</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RT</span><span class="ui-win__who">Routing rule</span><span class="ui-win__sub">Unsure questions go to the canonical lane</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">2d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MD</span><span class="ui-win__who">Model</span><span class="ui-win__sub">Smaller model for simple counts</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">3d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GR</span><span class="ui-win__who">Guardrail</span><span class="ui-win__sub">Only SELECT statements reach the warehouse</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">4d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">PR</span><span class="ui-win__who">Prompt</span><span class="ui-win__sub">Show the business steps before the answer</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">6d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SC</span><span class="ui-win__who">Schema</span><span class="ui-win__sub">Rename the region field</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">8d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-term" data-ui="terminal-run">
+            <div class="ui-term__head">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-term__title">poi-agent/evals</span>
+              <span class="ui-meta">zsh</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>routing-rule</span>
+            </div>
+            <div class="ui-term__screen" data-term-screen>
+              <div class="ui-term__track" data-term-track>
+                <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">poi-agent/</span>evals</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>make golden-set</span></div>
+                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 files</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">guardrails.jsonl</span><span class="ui-term__n">18 traces</span><span class="ui-term__t">14s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">routing.jsonl</span><span class="ui-term__n">24 traces</span><span class="ui-term__t">22s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">sql_run.jsonl</span><span class="ui-term__n">41 traces</span><span class="ui-term__t">1m 31s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">answers.jsonl</span><span class="ui-term__n">17 traces</span><span class="ui-term__t">34s</span></div>
+                <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Trace files</span><span class="ui-term__val">4 passed</span><span class="ui-term__dim">(4)</span></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Traces</span><span class="ui-term__val">100 passed</span><span class="ui-term__dim">(100)</span></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Judge</span><span class="ui-term__val">complex and flagged answers</span><span class="ui-term__dim">(stronger model)</span></div>
+                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Gate passed</b><span class="ui-term__dim">in 2m 41s</span></div>
+                <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">poi-agent/</span>evals</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
+  <section class="section g2" id="ops" aria-labelledby="ops-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="dr5">03 · Ops agents</p>
+      <div class="group">
+        <div class="section-head">
+          <h2 id="ops-h">Ops agents for a Spark fleet on EMR. <span class="muted">Four of them run beside the daily jobs.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6 m-nolift">
+            <h3>Flags a stuck cluster early</h3>
+            <p>It checks each step against its own 95th percentile, and caught a stuck job 1&nbsp;h&nbsp;40&nbsp;min early.</p>
+            <div class="panel panel--flush" data-fx="gradient-mesh" data-fx-seed="31" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","muted":"#5f6a5a","accent":"#6c8e63"}' data-fx-params='{"speed":0,"calm":0.2,"calmX":0.4,"calmY":0.95,"tint":0.6,"relief":0.35}' style="--calm-k:0%">
+              <div class="stage stage--fade-br"><div class="at-corner" style="--ax:40px;--ay:40px" data-ui-loop>
+                <div class="ui ui-panel ui-stat" data-ui="stat" data-from="1.6" data-to="3.4" data-suffix=" h">
+                  <div class="ui-stat__head">
+                    <div class="ui-stat__top">
+                      <span class="ui-stat__label">Step runtime, production cluster</span>
+                      <span class="ui-stat__range">Last 4 hours<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+                    </div>
+                    <div class="ui-stat__line">
+                      <span class="ui-stat__num" data-stat-num>3.4 h</span>
+                      <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>2.2× p95</span>
+                      <span class="ui-stat__sub">typical run 1.55 h: judged stuck</span>
+                    </div>
+                  </div>
+                  <div class="ui-stat__chart">
+                    <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                      <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                      <g class="ui-stat__bars"><rect rx="3" x="0.00" y="74" width="21.14" height="46"/><rect rx="3" x="29.14" y="70" width="21.14" height="50"/><rect rx="3" x="58.29" y="72" width="21.14" height="48"/><rect rx="3" x="87.43" y="69" width="21.14" height="51"/><rect rx="3" x="116.57" y="71" width="21.14" height="49"/><rect rx="3" x="145.71" y="68" width="21.14" height="52"/><rect rx="3" x="174.86" y="70" width="21.14" height="50"/><rect rx="3" x="204.00" y="67" width="21.14" height="53"/><rect rx="3" x="233.14" y="58" width="21.14" height="62"/><rect rx="3" x="262.29" y="49" width="21.14" height="71"/><rect rx="3" x="291.43" y="40" width="21.14" height="80"/><rect rx="3" x="320.57" y="31" width="21.14" height="89"/><rect rx="3" x="349.71" y="22" width="21.14" height="98"/><rect rx="3" x="378.86" y="13" width="21.14" height="107"/></g>
+                    </svg>
+                    <div class="ui-stat__axis" aria-hidden="true"><span>2.4 h</span><span>3 h</span><span>Now</span></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row span-6 m-nolift">
+            <h3>Restarts known failures</h3>
+            <p>Known errors restart by themselves. A new error gets a brief for the engineer.</p>
+            <div class="panel panel--flush" data-fx="gradient-mesh" data-fx-seed="32" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","muted":"#6f675c","accent":"#a8794a"}' data-fx-params='{"speed":0,"calm":0.2,"calmX":0.5,"calmY":0.95,"tint":0.6,"relief":0.35}' style="--calm-k:0%">
+              <div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:40px">
+                <div class="ui ui-panel ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Spot capacity lost<time>now</time></span><span class="ui-note__body">Step 3 restarted on a new fleet</span></span></li>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">New error on step 5<time>6m</time></span><span class="ui-note__body">Brief sent to the on-call engineer</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">12 steps finished<time>1h</time></span><span class="ui-note__body">No action needed</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6 m-nolift">
+          <h3>Routes each request</h3>
+          <p>A Jev decision model sends simple work to a small model, hard work to a large one.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b" aria-hidden="true"><div class="at-right to-edge" style="--ax:24px;--ay:40px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head"><svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg><div class="ui-title">Jev routing rules</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 4 on</div></div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Small model for simple counts</span><span class="ui-tg__sub">Most questions take this lane</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" tabindex="-1" aria-label="Small model for simple counts"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Large model for hard questions</span><span class="ui-tg__sub">Joins, time windows, comparisons</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" tabindex="-1" aria-label="Large model for hard questions"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Low confidence goes to a person</span><span class="ui-tg__sub">Under 0.5, no automatic answer</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" tabindex="-1" aria-label="Low confidence goes to a person"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Cache repeated questions</span><span class="ui-tg__sub">Prompt and result caching</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" tabindex="-1" aria-label="Cache repeated questions"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-6 m-nolift">
+          <h3>Serves the churn worklist</h3>
+          <p>An MCP server gives each role its own token, so agents see only their rows.</p>
+          <div class="panel panel--flush" data-fx="gradient-mesh" data-fx-seed="34" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","muted":"#5d6873","accent":"#3f6a92"}' data-fx-params='{"speed":0,"calm":0.2,"calmX":0.4,"calmY":0.95,"tint":0.6,"relief":0.35}' style="--calm-k:0%">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-chat" data-ui="chat">
+                <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Worklist</div><span class="ui-chat__online">MCP</span><span class="ui-spacer"></span></div>
+                <div class="ui-chat__body">
+                  <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Which closed stores still need a check?</span></div>
+                  <div class="ui-msg ui-msg--bot" data-chat-a>
+                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                    <span class="ui-msg__col">
+                      <span class="ui-chat__answer">Three in your region. The oldest closed on <b>4 November</b>.</span>
+                      <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Churn worklist</span></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="ui-chat__input"><span class="ui-chat__ph">Ask the worklist</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="platform" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="platform-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="dr5r">04 · The map</p>
+      <div class="grid grid--top">
+        <h2 id="platform-h" class="span-5">A 22M-place map of the U.S., built on Spark</h2>
+        <p class="span-6 start-7">Before the agents, I built the data under them: 760+ brand sites, Foursquare, Overture and federal registries joined into one place table each month.</p>
+      </div>
+      <div class="frame frame--band">
+        <div class="dg" data-diagram='{"layout":"fanin","alt":"Brand sites, Foursquare, Overture Maps and federal registries flow into one place table, which feeds the POI Data Agent and attribution.","sources":[{"label":"Brand sites","icon":"ui:store","sub":"760+ APIs"},{"label":"Foursquare","icon":"si:foursquare","sub":"Places"},{"label":"Overture Maps","icon":"ui:map","sub":"Places"},{"label":"Federal registries","icon":"ui:landmark","sub":"FDIC, CMS, NCES"},{"label":"AWS EMR","icon":"aws","sub":"Spark jobs"}],"target":{"label":"Place table","icon":"ui:database","meta":"22M"},"then":{"label":"Agent and attribution","icon":"ui:bot","meta":"daily"}}'></div>
+      </div>
+      <div class="grid facts">
+        <div class="span-3"><p class="t-card">Joins a third faster</p><p>Geohash equi-joins replaced Sedona; the out-of-memory failures stopped.</p></div>
+        <div class="span-3"><p class="t-card">AWS bill down 40%</p><p>Compute and storage, on a five-figure monthly bill.</p></div>
+        <div class="span-3"><p class="t-card">Media spend up 2.5×</p><p>Clients scaled spend on attribution forecasts from SageMaker.</p></div>
+        <div class="span-3"><p class="t-card">Three codebases into one</p><p>A strangler-fig merge, parity-tested on 12 production configs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" style="--hm: 2" aria-labelledby="work-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="dr5re">05 · Field record</p>
+      <div class="grid grid--top fill work-grid">
+        <div class="span-5 work-left">
+          <h2 id="work-h">Work at Mogean, 2016 to now</h2>
+          <p>Mogean measures store visits and ad results from location data. I own its data platform and lead a team of 5 data scientists and engineers.</p>
+          <a class="frame resume-frame m-zoom" href="Ayush_Sharma_Resume.pdf" aria-label="Open the résumé PDF">
+            <img src="assets/media/resume-page.jpg" alt="The first page of Ayush Sharma's résumé" width="935" height="1210" loading="lazy">
+          </a>
+        </div>
+        <div class="span-6 start-7">
+            <h3 class="t-card">Principal Data Scientist and ML Engineer, 2018 to now</h3>
+            <ul class="rows work-rows">
+            <li><span class="rows__name">Shipped the POI Data Agent for clients</span><span class="rows__value">3× daily questions</span></li>
+            <li><span class="rows__name">Built ops agents for the EMR fleet</span><span class="rows__value">Stuck job caught 1&nbsp;h&nbsp;40&nbsp;min early</span></li>
+            <li><span class="rows__name">Fine-tuned Qwen3, GPT-OSS and DeepSeek for entity resolution</span><span class="rows__value">22M places</span></li>
+            <li><span class="rows__name">Built attribution forecasting on SageMaker</span><span class="rows__value">2.5× media spend</span></li>
+            <li><span class="rows__name">Replaced Sedona joins with geohash equi-joins</span><span class="rows__value">Runtime down a third</span></li>
+            <li><span class="rows__name">Merged three EMR codebases into one</span><span class="rows__value">12 configs at parity</span></li>
+            <li><span class="rows__name">Moved deploys to GitHub Actions and ECR, and cut AWS cost</span><span class="rows__value">Bill down 40%</span></li>
+            <li><span class="rows__name">Set coding standards and GDPR and CCPA data policy</span><span class="rows__value">Team of 5</span></li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="background" style="--hm: 2" aria-labelledby="background-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="dr5reg">06 · Earlier notes</p>
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="background-h">First models at Mogean, 2016 to 2018</h2>
+          <ul class="rows work-rows">
+            <li><span class="rows__name">LSTM models for unusual events and card fraud</span><span class="rows__value">AUC 0.87</span></li>
+            <li><span class="rows__name">LSH and rank encoding for place matching</span><span class="rows__value">Throughput up 90%</span></li>
+            <li><span class="rows__name">Behaviour segments for personas</span><span class="rows__value">100,000 users a day</span></li>
+            <li><span class="rows__name">Propensity scores for retail clients</span><span class="rows__value">Churn better by 2 to 4 points</span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <h3 class="t-card">Georgia Tech, AWS and hackathon awards</h3>
+          <ul class="rows work-rows">
+            <li><span class="rows__name">M.S., Electrical and Computer Engineering</span><span class="rows__value">Georgia Tech</span></li>
+            <li><span class="rows__name">B.S., Electronics and Communication Engineering</span><span class="rows__value">Panjab University</span></li>
+            <li><span class="rows__name">AWS Certified: ML Specialty, Solutions Architect</span><span class="rows__value">AWS</span></li>
+            <li><span class="rows__name">1st at a Microsoft hackathon; 3rd at Prompt Olympics</span><span class="rows__value">Awards</span></li>
+            <li><span class="rows__name">AI Podcast and TAG Data Talk guest; HackGT5 judge</span><span class="rows__value">Talks</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame frame--band fill career">
+        <div class="dg" data-diagram='{"layout":"timeline","alt":"A career timeline: first data hire at Mogean in 2016, Principal in 2018, the 22M-place map, the POI Data Agent, and ops agents in 2026.","steps":[{"label":"First data hire","sub":"2016","icon":"ui:user-plus"},{"label":"Principal","sub":"2018","icon":"ui:award"},{"label":"22M-place map","sub":"Spark on EMR","icon":"ui:map"},{"label":"POI Data Agent","sub":"In production","icon":"ui:bot"},{"label":"Ops agents","sub":"2026","icon":"ui:activity"}]}'></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="dr5regw">07 · Open source</p>
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projects-h">Open-source LLM projects. <span class="muted">The code for each one is on GitHub.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-8">
+            <h3>Measures RAG answers against evidence</h3>
+            <p>rag-eval-harness: yes-or-no judges, each measured against a person's labels before use.</p>
+            <a class="card__link" href="https://github.com/asharma353/rag-eval-harness">See rag-eval-harness <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <div class="panel panel--flush">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:560px;--ax:max(24px, 50% - 280px);--ay:36px" data-ui-loop>
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">my-eval</span><span class="ui-meta">zsh</span><span class="ui-spacer"></span></div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/my-eval</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>rag-eval validate</span></div>
+                      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>1 of 1 judge</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">faithfulness</span><span class="ui-term__n">test split</span><span class="ui-term__t">once</span></div>
+                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">TPR</span><span class="ui-term__val">0.89</span><span class="ui-term__dim">(passes good answers)</span></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">TNR</span><span class="ui-term__val">0.69</span><span class="ui-term__dim">(fails bad answers)</span></div>
+                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Judge measured</b><span class="ui-term__dim">rates corrected</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row span-4">
+            <span class="ic-tile ic-tile--32 card-ic"><img loading="lazy" class="ic ic-20" data-icon="fastapi" src="assets/icons/fastapi.svg" alt="" width="20" height="20"></span>
+            <h3>Writes evals from your code</h3>
+            <p>EvalForge finds your model calls and writes evaluators for them.</p>
+            <a class="card__link" href="https://github.com/asharma353/evalforge">See EvalForge <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <div class="panel panel--flush">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:36px;--ay-sm:16px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">generated_evaluators.py</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 4</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Assert: no personal data</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Regex: claims cite a source</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Judge: answer is grounded</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Export the package</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <span class="ic-tile ic-tile--32 card-ic"><img loading="lazy" class="ic ic-20" data-icon="gemini" src="assets/icons/gemini.svg" alt="" width="20" height="20"></span>
+            <h3>Reads 968 city traffic cameras</h3>
+          <p>vibecheck.nyc compares each corner's crowd with its own normal level.</p>
+          <a class="card__link" href="https://github.com/asharma353/nyc-vision-hack">See vibecheck.nyc <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:36px;--ay-sm:16px">
+              <div class="ui ui-panel ui-chat" data-ui="chat">
+                <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">vibecheck.nyc</div><span class="ui-chat__online">Live</span><span class="ui-spacer"></span></div>
+                <div class="ui-chat__body">
+                  <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">How busy is Union Square now?</span></div>
+                  <div class="ui-msg ui-msg--bot" data-chat-a><span class="ui-agent ui-msg__av" aria-hidden="true"></span><span class="ui-msg__col"><span class="ui-chat__answer">Busier than a usual Saturday at this hour. <b>Three cameras</b> agree.</span></span></div>
+                </div>
+                <div class="ui-chat__input"><span class="ui-chat__ph">Ask about any place</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="ic-tile ic-tile--32 card-ic"><img loading="lazy" class="ic ic-20" data-icon="claude" src="assets/icons/claude.svg" alt="" width="20" height="20"></span>
+            <h3>Coaches spoken German</h3>
+          <p>Sprachpartner: Claude plays a role, Whisper hears you, FSRS plans review.</p>
+          <a class="card__link" href="https://github.com/asharma353/sprachpartner">See Sprachpartner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:calc(100% - 190px);--ay-sm:calc(100% - 100px)">
+              <div class="ui ui-panel ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Bäckerei<time>role</time></span><span class="ui-note__body">Guten Tag! Was darf es sein?</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3">Du</span><span class="ui-note__text"><span class="ui-note__title">Ein Brötchen, bitte.<time>78%</time></span><span class="ui-note__body">Pronunciation score</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">das Brötchen<time>2d</time></span><span class="ui-note__body">Due again in 2 days</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="ic-tile ic-tile--32 card-ic"><img loading="lazy" class="ic ic-20 ic-ink" data-icon="openai" src="assets/icons/openai.svg" alt="" width="20" height="20"></span>
+            <h3>Plans habits from a book</h3>
+          <p>Atomic Habits Coach: an agent picks a lookup or a summary tool, then plans.</p>
+          <a class="card__link" href="https://github.com/asharma353/atomic-habits-rag">See Atomic Habits Coach <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:36px;--ay-sm:16px">
+              <div class="ui ui-panel ui-search" data-ui="search">
+                <div class="ui-search__field"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-search__q"><span data-search-q>read every day</span><i class="ui-search__caret"></i></span></div>
+                <div class="ui-search__group">Tools the agent picked</div>
+                <ul class="ui-search__list" data-search-list>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Lookup:</b> habit stacking</span><span class="ui-search__m">Vector</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Summary:</b> the four laws</span><span class="ui-search__m">Summary</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Plan: two minutes after coffee</span><span class="ui-search__m">Plan</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="clips" aria-labelledby="clips-h">
+    <div class="wrap">
+      <p class="atlas" aria-hidden="true" data-gh="dr5regw3">08 · Demo reel</p>
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="clips-h">Demo clips of three apps</h2>
+          <div class="tabs" role="tablist" aria-label="Demo clips">
+            <button class="tab" role="tab" aria-selected="true" id="t-tri" aria-controls="p-tri s-tri">Match a trial</button>
+            <button class="tab" role="tab" aria-selected="false" id="t-patent" aria-controls="p-patent s-patent">Draft patents</button>
+            <button class="tab" role="tab" aria-selected="false" id="t-marble" aria-controls="p-marble s-marble">Build 3D worlds</button>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div role="tabpanel" id="p-tri" aria-labelledby="t-tri" class="stack-4">
+            <p>Triright screens a patient against 54 recruiting trials, then explains a match by voice in English or Spanish. A team of four built it at Claude Build Day NYC.</p>
+            <a class="link" href="https://github.com/antunishdPursuit/right">See Triright on GitHub</a>
+          </div>
+          <div role="tabpanel" id="p-patent" aria-labelledby="t-patent" class="stack-4" hidden>
+            <p>Patent Assist: Claude guides the draft, then a search finds prior art and marks the words that overlap. The app then suggests a rewrite.</p>
+            <a class="link" href="https://github.com/asharma353/ai-patent-assistant">See Patent Assist on GitHub</a>
+          </div>
+          <div role="tabpanel" id="p-marble" aria-labelledby="t-marble" class="stack-4" hidden>
+            <p>Marble World Tour: type a sentence and get a 3D world to walk through, made with World Labs' Marble API and shown in a browser gallery.</p>
+            <a class="link" href="https://github.com/asharma353/marble-world-tour">See Marble World Tour on GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="frame clip-frame clip-frame--reel fill">
+            <div id="s-tri" class="clip">
+              <video controls playsinline preload="none" poster="assets/media/triright-poster.jpg" aria-label="Triright launch film: screening a patient and explaining a trial"><source src="assets/media/triright.mp4" type="video/mp4"></video>
+            </div>
+            <div id="s-patent" class="clip" hidden>
+              <video controls playsinline preload="none" poster="assets/media/patent-assist-poster.jpg" aria-label="Patent Assist demo: prior-art search and overlap marks"><source src="assets/media/patent-assist.mp4" type="video/mp4"></video>
+            </div>
+            <div id="s-marble" class="clip" hidden>
+              <video controls playsinline preload="none" poster="assets/media/marble-poster.jpg" aria-label="Marble World Tour demo: a generated 3D world"><source src="assets/media/marble.mp4" type="video/mp4"></video>
+            </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <span>© <span id="year"></span> AYUSH SHARMA · NEW YORK</span>
-    <span>40.7128° N, 74.0060° W</span>
-    <span>BUILT WITH HTML, CSS &amp; STUBBORNNESS</span>
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Open to applied AI engineering roles</h2><p class="t-lead">Based in New York. LLM agents, evals and the data under them.</p></div>
+        <a class="btn btn--primary" href="mailto:ayush.ece@outlook.com">Email Ayush<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Ayush Sharma</a>
+          <p class="footer__lede">Applied AI engineer in New York.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Agents</h3><ul><li><a href="#agent">POI Data Agent</a></li><li><a href="#evals">Evals</a></li><li><a href="#ops">Ops agents</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#projects">Open source</a></li><li><a href="#clips">Demo clips</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Mogean</h3><ul><li><a href="#platform">Platform</a></li><li><a href="#work">Work</a></li><li><a href="#background">Background</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/asharma353">GitHub</a></li><li><a href="https://www.linkedin.com/in/ayushsharma1">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Ayush Sharma · New York · geohash dr5regw3p</span>
+        <span>Built with HTML, CSS and stubbornness</span>
+        <span class="credits">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
   </div>
 </footer>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="mailto:ayush.ece@outlook.com">Email Ayush</a>
+</nav>
+
+<script>document.querySelectorAll('#clips .tab').forEach(t=>t.addEventListener('click',()=>document.querySelectorAll('#clips video').forEach(v=>v.pause())))</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>

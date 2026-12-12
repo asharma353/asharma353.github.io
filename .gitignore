@@ -3,6 +3,8 @@
 !Ayush_Sharma_Resume.pdf
 *.docx
 *.md
+*.xlsx
+adjunct_search/
 resume_build/
 .code-review-graph/
 .claude/
@@ -11,3 +13,6 @@ package.json
 package-lock.json
 .DS_Store
 .~lock*#
+.taste-skill/
+shots/
+names.json
